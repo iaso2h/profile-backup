@@ -1,0 +1,63 @@
+{
+  "ShortcutSettingsDictionary": {
+    "40f3d013-7a99-46dd-92d0-9c8ff88fad01": {
+      "Id": "40f3d013-7a99-46dd-92d0-9c8ff88fad01",
+      "Shortcut": {
+        "OriginalKeys": "91;69",
+        "TargetKeys": "",
+        "TargetApp": "",
+        "OperationType": 1,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "D:\\Program Files\\Arke\\arke.exe",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 1,
+        "IfRunningAction": 1,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    },
+    "8d53049a-69a1-449e-9bd6-984b3c49dcac": {
+      "Id": "8d53049a-69a1-449e-9bd6-984b3c49dcac",
+      "Shortcut": {
+        "OriginalKeys": "91;83",
+        "TargetKeys": "",
+        "TargetApp": "",
+        "OperationType": 1,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "D:\\Program Files\\Everything\\Everything.exe",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 1,
+        "IfRunningAction": 0,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    }
+  },
+  "ProfileDictionary": {
+    "default": [
+      "40f3d013-7a99-46dd-92d0-9c8ff88fad01",
+      "8d53049a-69a1-449e-9bd6-984b3c49dcac"
+    ]
+  },
+  "ShortcutsByOperationType": {
+    "RunProgram": [
+      "8d53049a-69a1-449e-9bd6-984b3c49dcac",
+      "40f3d013-7a99-46dd-92d0-9c8ff88fad01"
+    ]
+  },
+  "ActiveProfile": "default"
+}
