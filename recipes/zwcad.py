@@ -1,24 +1,8 @@
-import os
-from pathlib import Path
+from profileBackup.backup import Profile, regQueryData
 
-import util
-from profileBackup.backup import Profile
-
-appDataPath = Path(os.getenv("APPDATA")).parent  # type: ignore
-installPathStr, enabledChk = util.regQueryData(
+installPathStr, enabledChk = regQueryData(
     r"HKEY_LOCAL_MACHINE/SOFTWARE/ZWSOFT/ZWCAD/\d+/.*", "Location"
 )
-
-
-def getReleaseVersion(keyRelPath):
-    keyComponents = keyRelPath.split("\\")
-    releaseVersion = keyComponents[-1][keyComponents[-1].index(":") + 1 :]
-    KeyCompoentTail = "{}_{}".format(
-        internalRNumberToYear(keyComponents[-2]),
-        internalLanuageCodeToName(releaseVersion),
-    )
-
-    return KeyCompoentTail
 
 
 Profile(
@@ -49,7 +33,6 @@ Profile(
                 r"\\UpdateUserFile$",
                 r"\\*LogFilePath$",
             ],
-            "keyPathNamingConvention": None,
         },
     ],
 )

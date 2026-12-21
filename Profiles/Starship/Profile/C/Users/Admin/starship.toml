@@ -1,0 +1,56 @@
+add_newline = true
+
+[character]
+success_symbol   = "[╰╴](#5f6c85)[ ](bold #A3BE8C)"
+error_symbol     = "[╰╴](#5f6c85)[ ](bold #BF616A)"
+vicmd_symbol     = "[╰╴](#5f6c85)[ ](bold green)"
+
+[directory]
+truncation_length = 0
+format            = "[╭╴](#5f6c85)[$path](#EBCB8B) [$read_only]($read_only_style)"
+read_only         = " "
+read_only_style   = "#BF616A"
+
+[username]
+style_user = "white bold"
+style_root = "red bold"
+format = "user: [$user]($style) "
+disabled    = true
+show_always = true
+
+[package]
+disabled = false
+
+[line_break]
+disabled = false
+
+[nodejs]
+disabled = true
+
+[cmd_duration]
+style              = "#EBCB8B"
+show_notifications = true
+
+[git_status]
+style = "#87DEAA"
+ahead    = "⇡ $count"
+behind   = "⇣ $count"
+diverged = "⇕ $ahead_count/$behind_count"
+
+[git_branch]
+format = "on [$symbol$remote_name$branch]($style)"
+style  = "#8FBCBB"
+
+[lua]
+symbol = " "
+format = "via [$symbol $version](#5E81AC)"
+
+[python]
+symbol             = " "
+style              = "yellow #5E81AC"
+pyenv_version_name = true
+python_binary      = "python3"
+
+[rust]
+format = "via [ $version](cyan) "
+

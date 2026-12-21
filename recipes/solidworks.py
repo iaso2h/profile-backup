@@ -1,7 +1,8 @@
-import util
 from pathlib import Path
-from profileBackup.backup import Profile
-installPathStr, enabledChk = util.regQueryData(r"HKEY_LOCAL_MACHINE/SOFTWARE/SolidWorks/SOLIDWORKS \d+/Setup", "SolidWorks Folder")
+
+from profileBackup.backup import Profile, regQueryData
+
+installPathStr, enabledChk = regQueryData(r"HKEY_LOCAL_MACHINE/SOFTWARE/SolidWorks/SOLIDWORKS \d+/Setup", "SolidWorks Folder")
 
 filterPatternDict = {
     "Generic Settings": [
@@ -59,7 +60,6 @@ filterPatternDict = {
         r"\\User Interface",
     ],
 }
-filterPatternCollapsed = [item for sublist in filterPatternDict.values() for item in sublist]
 
 Profile(
     profileName="SOLIDWORKS",

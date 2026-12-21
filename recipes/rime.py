@@ -1,7 +1,8 @@
-import util
-from profileBackup.backup import Profile
 from pathlib import Path
-rimeUserFolder, enabledChk = util.regQueryData(r"HKEY_CURRENT_USER/Software/Rime/Weasel", "RimeUserDir")
+
+from profileBackup.backup import Profile, regQueryData
+
+rimeUserFolder, enabledChk = regQueryData(r"HKEY_CURRENT_USER/Software/Rime/Weasel", "RimeUserDir")
 
 Profile(
     profileName="Rime",

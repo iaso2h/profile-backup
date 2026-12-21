@@ -1,0 +1,145 @@
+{
+  "properties": {
+    "IsAIEnabled": {
+      "value": true
+    },
+    "ShowCustomPreview": {
+      "value": true
+    },
+    "CloseAfterLosingFocus": {
+      "value": false
+    },
+    "EnableClipboardPreview": {
+      "value": true
+    },
+    "advanced-paste-ui-hotkey": {
+      "win": true,
+      "ctrl": false,
+      "alt": false,
+      "shift": false,
+      "code": 86,
+      "key": ""
+    },
+    "paste-as-plain-hotkey": {
+      "win": true,
+      "ctrl": false,
+      "alt": true,
+      "shift": false,
+      "code": 86,
+      "key": ""
+    },
+    "paste-as-markdown-hotkey": {
+      "win": false,
+      "ctrl": false,
+      "alt": false,
+      "shift": false,
+      "code": 0,
+      "key": ""
+    },
+    "paste-as-json-hotkey": {
+      "win": false,
+      "ctrl": false,
+      "alt": false,
+      "shift": false,
+      "code": 0,
+      "key": ""
+    },
+    "custom-actions": {
+      "value": []
+    },
+    "additional-actions": {
+      "image-to-text": {
+        "shortcut": {
+          "win": false,
+          "ctrl": false,
+          "alt": false,
+          "shift": false,
+          "code": 0,
+          "key": ""
+        },
+        "isShown": true
+      },
+      "paste-as-file": {
+        "isShown": true,
+        "paste-as-txt-file": {
+          "shortcut": {
+            "win": false,
+            "ctrl": false,
+            "alt": false,
+            "shift": false,
+            "code": 0,
+            "key": ""
+          },
+          "isShown": true
+        },
+        "paste-as-png-file": {
+          "shortcut": {
+            "win": false,
+            "ctrl": false,
+            "alt": false,
+            "shift": false,
+            "code": 0,
+            "key": ""
+          },
+          "isShown": true
+        },
+        "paste-as-html-file": {
+          "shortcut": {
+            "win": false,
+            "ctrl": false,
+            "alt": false,
+            "shift": false,
+            "code": 0,
+            "key": ""
+          },
+          "isShown": true
+        }
+      },
+      "transcode": {
+        "isShown": true,
+        "transcode-to-mp3": {
+          "shortcut": {
+            "win": false,
+            "ctrl": false,
+            "alt": false,
+            "shift": false,
+            "code": 0,
+            "key": ""
+          },
+          "isShown": true
+        },
+        "transcode-to-mp4": {
+          "shortcut": {
+            "win": false,
+            "ctrl": false,
+            "alt": false,
+            "shift": false,
+            "code": 0,
+            "key": ""
+          },
+          "isShown": true
+        }
+      }
+    },
+    "paste-ai-configuration": {
+      "active-provider-id": "9c6de66a2d584a4eadd2302f5070c7ab",
+      "providers": [
+        {
+          "id": "9c6de66a2d584a4eadd2302f5070c7ab",
+          "service-type": "OpenAI",
+          "model-name": "gpt-4o",
+          "endpoint-url": "",
+          "api-version": "",
+          "deployment-name": "",
+          "model-path": "",
+          "system-prompt": "",
+          "moderation-enabled": true,
+          "enable-advanced-ai": true,
+          "is-local-model": false
+        }
+      ]
+    }
+  },
+  "name": "AdvancedPaste",
+  "version": "1.0"
+}

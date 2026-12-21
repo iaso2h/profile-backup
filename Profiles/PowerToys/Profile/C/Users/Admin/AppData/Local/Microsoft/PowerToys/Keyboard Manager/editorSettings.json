@@ -1,0 +1,38 @@
+{
+  "ShortcutSettingsDictionary": {
+    "8f6349ee-2398-4a10-9ad1-412cfb8f037c": {
+      "Id": "8f6349ee-2398-4a10-9ad1-412cfb8f037c",
+      "Shortcut": {
+        "OriginalKeys": "91;69",
+        "TargetKeys": "",
+        "TargetApp": "",
+        "OperationType": 1,
+        "ExactMatch": false,
+        "TargetText": "",
+        "ProgramPath": "D:\\Program Files\\Arke\\arke.exe",
+        "ProgramArgs": "",
+        "StartInDirectory": "",
+        "Elevation": 1,
+        "IfRunningAction": 1,
+        "Visibility": 0,
+        "UriToOpen": "",
+        "Condition": 0
+      },
+      "Profiles": [
+        "default"
+      ],
+      "IsActive": true
+    }
+  },
+  "ProfileDictionary": {
+    "default": [
+      "8f6349ee-2398-4a10-9ad1-412cfb8f037c"
+    ]
+  },
+  "ShortcutsByOperationType": {
+    "RunProgram": [
+      "8f6349ee-2398-4a10-9ad1-412cfb8f037c"
+    ]
+  },
+  "ActiveProfile": "default"
+}

@@ -1,5 +1,3 @@
-import util
-from pathlib import Path
 from profileBackup.backup import Profile
 
 Profile(

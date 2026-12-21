@@ -1,367 +1,355 @@
-import psutil
+"""Interactive command-line flow for the profile backup tool."""
+
+from __future__ import annotations
+
 import os
-import beaupy
-from typing import Tuple
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
-from . import backup
-import config
-import util
+import beaupy
+import psutil
 
-print = util.print
+from .output import console_line_count, human_readable_size
+from .profile import RecipeBook
+from .session import BackupSession
 
-def findRemovableDrive() -> Tuple[list[str], list[str]]: #  {{{
-    """
-    Identifies all removable drives connected to the system.
 
-    Uses psutil to detect USB/removable drives and returns both raw and formatted
-    versions of the drive paths.
+def find_removable_drives() -> tuple[list[str], list[str]]:
+    """Return rich-labeled and raw mountpoints of removable drives."""
+    removable_drive_raw = [
+        partition.mountpoint
+        for partition in psutil.disk_partitions()
+        if "removable" in partition.opts
+    ]
+    removable_drive_rich = ["[blue]" + mountpoint for mountpoint in removable_drive_raw]
+    return removable_drive_rich, removable_drive_raw
 
-    Returns:
-        Tuple[list[str], list[str]]: A tuple containing:
-            - List of formatted drive paths (with ANSI color codes)
-            - List of raw drive paths
 
-    Note:
-        Credit: https://stackoverflow.com/questions/12266211/python-windows-list-only-usb-removable-drives
-    """
-    removableDriveRaw = [i.mountpoint for i in psutil.disk_partitions() if "removable" in i.opts]
-    removableDriveRich = list(map(lambda i: "[blue]" + i, removableDriveRaw))
-    return removableDriveRich, removableDriveRaw
-    # }}}
+def ntfs_drive_letters() -> list[str]:
+    """Return one-letter drive identifiers of NTFS-formatted partitions."""
+    partitions = psutil.disk_partitions()
+    return [partition.device[:1] for partition in partitions if partition.fstype == "NTFS"]
 
-def findAllDrives() -> list[str]: # {{{
-    """
-    Lists all NTFS-formatted drives on the system.
 
-    Uses psutil to detect all disk partitions and filters for NTFS file systems.
-
-    Returns:
-        list[str]: List of drive letters (e.g., ['C', 'D', 'E'])
-
-    Note:
-        Only returns the first character of each device path (the drive letter).
-    """
-    import psutil
-    drps = psutil.disk_partitions()
-    return list(map(lambda i: i[:1], [dp.device for dp in drps if dp.fstype == 'NTFS']))
-# }}}
-
-def keyboardInterruptExit() -> None: # {{{
-    """
-    Handles keyboard interrupt (Ctrl+C) events.
-
-    Prints a formatted error message and exits the program with status code 1.
-    """
-    print("[red]Interrupt by user[/red]")
+def keyboard_interrupt_exit(session: BackupSession) -> None:
+    """Report a user interrupt and exit with status code 1."""
+    session.output.report("[red]Interrupt by user[/red]")
     raise SystemExit(1)
-# }}}
 
-def abortExit() -> None: # {{{
-    """
-    Handles user-initiated abort operations.
 
-    Prints a formatted error message and exits the program with status code 1.
-    Typically triggered when the user selects to abort an operation.
-    """
-    print("[red]Abort by user[/red]")
+def abort_exit(session: BackupSession) -> None:
+    """Report a user abort and exit with status code 1."""
+    session.output.report("[red]Abort by user[/red]")
     raise SystemExit(1)
-# }}}
 
 
-# Configurations for beaupy
-beaupy.Config.raise_on_interrupt = True
-beaupy.Config.raise_on_escape    = True
+def _prompt(session: BackupSession, func: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
+    """Call an interactive beaupy function, turning interrupts and aborts into exits."""
+    try:
+        return func(*args, **kwargs)
+    except KeyboardInterrupt:
+        keyboard_interrupt_exit(session)
+    except beaupy.Abort:
+        abort_exit(session)
 
 
-def deleteObsoleteDstFiles(): # {{{
-    syncFileToDeleteChk = False
-    for profileName, syncFilesToDeleteByParent in backup.FileCategory.syncFilesToDelete.items():
-        for parentPath, fileToDelete in syncFilesToDeleteByParent.items():
-            if fileToDelete:
-                if not syncFileToDeleteChk:
-                    syncFileToDeleteChk = True
-                    print(f"\n{util.getTimeStamp()}[red bold]Files listed below doesn't exist in source paths.[/red bold]")
+def _reset_profile_counts(book: RecipeBook) -> None:
+    """Zero backup_count and backup_size on every enabled profile in book."""
+    for profile in book.profiles:
+        if profile.enabled:
+            profile.backup_count = 0
+            profile.backup_size = 0
 
-                print(f"[white]{util.getTimeStamp()}[green bold]{profileName}[/green bold] [yellow]{parentPath}:[/yellow][/white]")
-                for f in fileToDelete:
-                    fileSize = util.humanReadableSize(f.stat().st_size)
-                    print(f"  [red]{f}[/red][blue]({fileSize})[/blue]")
 
-    # Prompt to delete the files
-    if not syncFileToDeleteChk:
+def delete_obsolete_dst_files(session: BackupSession) -> None:
+    """Preview and optionally delete destination files that are absent from sources."""
+    sync_file_to_delete_chk = False
+    for profile_name, sync_files_to_delete_by_parent in session.sync_files_to_delete.items():
+        for parent_path, file_to_delete in sync_files_to_delete_by_parent.items():
+            if file_to_delete:
+                if not sync_file_to_delete_chk:
+                    sync_file_to_delete_chk = True
+                    session.output.report(
+                        f"\n{session.output.timestamp()}[red bold]Files listed below doesn't exist in source paths.[/red bold]"
+                    )
+
+                session.output.report(
+                    f"[white]{session.output.timestamp()}[green bold]{profile_name}[/green bold] [yellow]{parent_path}:[/yellow][/white]"
+                )
+                for f in file_to_delete:
+                    file_size = human_readable_size(f.stat().st_size)
+                    session.output.report(f"  [red]{f}[/red][blue]({file_size})[/blue]")
+
+    if not sync_file_to_delete_chk:
         return
 
-    ans = False
-    try:
-        ans = beaupy.confirm(
-                "[white]The files in destination listed above aren't found in the source paths. Do you want to delete them?[/white]",
-                yes_text="[blue]Yes[/blue]",
-                no_text="[blue]No[/blue]",
-                default_is_yes=False,
-            )
-    except (KeyboardInterrupt, beaupy.Abort) as e:
-        if isinstance(e, KeyboardInterrupt):
-            keyboardInterruptExit()
-        else:
-            abortExit()
-
-
+    ans = _prompt(
+        session,
+        beaupy.confirm,
+        "[white]The files in destination listed above aren't found in the source paths. Do you want to delete them?[/white]",
+        yes_text="[blue]Yes[/blue]",
+        no_text="[blue]No[/blue]",
+        default_is_yes=False,
+    )
     if not ans:
         return
 
+    delete_count_total = 0
+    delete_size_total = 0
+    delete_count_by_profile = 0
+    delete_size_by_profile = 0
+    session.output.report("\n\n\n\n\n")
+    session.output.export_log = True
 
-    deleteCountTotal = 0
-    deleteSizeTotal  = 0
-    deleteCountByProfile = 0
-    deleteSizeByProfile  = 0
-    print("\n\n\n\n\n")
-    config.EXPORTLOG = True
-
-    for profileName, syncFilesToDeleteByParent in backup.FileCategory.syncFilesToDelete.items():
-        if not any(list(syncFilesToDeleteByParent.values())):
+    for profile_name, sync_files_to_delete_by_parent in session.sync_files_to_delete.items():
+        if not any(list(sync_files_to_delete_by_parent.values())):
             continue
 
-        print(f"  [red]Deleting files/dirs from Profile {profileName}[/red]")
-        deleteCountByProfile = 0
-        deleteSizeByProfile  = 0
-        for parentPath, fileToDelete in syncFilesToDeleteByParent.items():
-            print(f"    [red]Deleting files/dirs from Profile {profileName} [yellow]{parentPath}[/yellow][/red]")
-            deleteCountByParentDst = 0
-            deleteSizeByParentDst  = 0
-            if fileToDelete:
-                for f in fileToDelete:
-                    deleteCountByParentDst += 1
+        session.output.report(f"  [red]Deleting files/dirs from Profile {profile_name}[/red]")
+        delete_count_by_profile = 0
+        delete_size_by_profile = 0
+        for parent_path, file_to_delete in sync_files_to_delete_by_parent.items():
+            session.output.report(
+                f"    [red]Deleting files/dirs from Profile {profile_name} [yellow]{parent_path}[/yellow][/red]"
+            )
+            delete_count_by_parent_dst = 0
+            delete_size_by_parent_dst = 0
+            if file_to_delete:
+                for f in file_to_delete:
+                    delete_count_by_parent_dst += 1
                     if f.is_dir():
                         os.rmdir(f)
                     else:
-                        deleteSizeByParentDst += f.stat().st_size
+                        delete_size_by_parent_dst += f.stat().st_size
                         os.remove(f)
 
-                deleteSizeByProfile += deleteSizeByParentDst
-                deleteCountByProfile += deleteCountByParentDst
-                print(f"    [red][purple]{deleteCountByParentDst}[/purple] files/dirs of [blue]{util.humanReadableSize(deleteSizeByParentDst)}[/blue] deleted from: [yellow]{parentPath}[/yellow][/red]")
+                delete_size_by_profile += delete_size_by_parent_dst
+                delete_count_by_profile += delete_count_by_parent_dst
+                session.output.report(
+                    f"    [red][purple]{delete_count_by_parent_dst}[/purple] files/dirs of [blue]{human_readable_size(delete_size_by_parent_dst)}[/blue] deleted from: [yellow]{parent_path}[/yellow][/red]"
+                )
+
+        delete_count_total += delete_count_by_profile
+        delete_size_total += delete_size_by_profile
+        session.output.report(
+            f"  [red][purple]{delete_count_by_profile}[/purple] files/dirs of [blue]{human_readable_size(delete_size_by_profile)}[/blue] deleted from Profile: {profile_name}[/red]"
+        )
+
+    session.output.report(
+        f"[bold red][purple bold]{delete_count_total}[/purple bold] obsolete files/directories of [blue bold]{human_readable_size(delete_size_total)}[/blue bold] have been removed[/bold red]"
+    )
+
+    session.output.export_log = False
 
 
-        deleteCountTotal += deleteCountByProfile
-        deleteSizeTotal += deleteSizeByProfile
-        print(f"  [red][purple]{deleteCountByProfile}[/purple] files/dirs of [blue]{util.humanReadableSize(deleteSizeByProfile)}[/blue] deleted from Profile: {profileName}[/red]")
+def parse_backup_files(
+    session: BackupSession,
+    chosen_profile_names: list[str],
+    book: RecipeBook,
+) -> None:
+    """Back up chosen profiles and report per-profile and total summaries."""
+    if not session.config.dry_run:
+        os.makedirs(str(session.config.dest_path), exist_ok=True)
 
+    session.output.export_log = True
+    profiles = {profile.profile_name: profile for profile in book.profiles}
 
-    print(f"[bold red][purple bold]{deleteCountTotal}[/purple bold] obsolete files/directories of [blue bold]{util.humanReadableSize(deleteSizeTotal)}[/blue bold] have been removed[/bold red]")
-
-    config.EXPORTLOG = False
-# }}}
-
-def parseBackupFiles(profileNamesChosen: list[backup.Profile]): #  {{{
-
-    if not config.DRYRUN:
-        os.makedirs(str(config.DESTPATH), exist_ok=True)
-
-
-    config.EXPORTLOG = True
-
-    profileNamesValid = [] # Chosen profiles names that have backup files being processed
-    for profileName in profileNamesChosen:
-        profile = backup.Profile.profileDict[profileName]
+    profile_names_valid = []
+    for profile_name in chosen_profile_names:
+        profile = profiles[profile_name]
         if not profile.enabled:
             continue
 
-        bufferOutput = []
-        bufferOutput.append(f"\n{util.getTimeStamp()}[white]Checking up [green bold]{profile.profileName}[/green bold][/white]...")
+        buffer_output: list[str] = []
+        buffer_output.append(
+            f"\n{session.output.timestamp()}[white]Checking up [green bold]{profile.profile_name}[/green bold][/white]..."
+        )
         for category in profile.categories:
-            # Only backup enabled categories because some categories may not have any backup files during pre-processing and turned disabled
             if not category.enabled:
                 continue
-            category.backup(bufferOutput)
+            buffer_output = category.backup(session, buffer_output)
+            profile.backup_count += category.backup_count
+            profile.backup_size += category.backup_size
 
-        # Remove some buffer report if there is no backup files found
-        if profile.backupCount > 0:
-            bufferOutput.append("\n{}[white]{} [purple bold]{}[/purple bold] files/registry sets of [blue bold]{}[/blue bold] for [green bold]{}[/green bold].[/white]".format(
-                    util.getTimeStamp(),
-                    profile.foundFileMessage,
-                    profile.backupCount,
-                    util.humanReadableSize(profile.backupSize),
-                    profile.profileName
+        if profile.backup_count > 0:
+            buffer_output.append(
+                "\n{}[white]{} [purple bold]{}[/purple bold] files/registry sets of [blue bold]{}[/blue bold] for [green bold]{}[/green bold].[/white]".format(
+                    session.output.timestamp(),
+                    session.found_message,
+                    profile.backup_count,
+                    human_readable_size(profile.backup_size),
+                    profile.profile_name,
                 )
             )
 
-            profileNamesValid.append(profileName)
+            profile_names_valid.append(profile_name)
         else:
-            bufferOutput.append("\n{}[white]Skipped [purple bold]{}[/purple bold] files/registry sets of [blue bold]{}[/blue bold] for [green bold]{}[/green bold].[/white]".format(
-                    util.getTimeStamp(),
-                    profile.backupCount,
-                    util.humanReadableSize(profile.backupSize),
-                    profile.profileName
+            buffer_output.append(
+                "\n{}[white]Skipped [purple bold]{}[/purple bold] files/registry sets of [blue bold]{}[/blue bold] for [green bold]{}[/green bold].[/white]".format(
+                    session.output.timestamp(),
+                    profile.backup_count,
+                    human_readable_size(profile.backup_size),
+                    profile.profile_name,
                 )
             )
-            bufferOutput.append(f"\n{util.getTimeStamp()}[white]Skipped [purple bold]{profile.backupCount}[/purple bold] files/registry sets of [blue bold]{util.humanReadableSize(profile.backupSize)}[/blue bold] for [green bold]{profile.profileName}[/green bold].[/white]")
-            bufferOutput[0] = bufferOutput[0].replace("Checking up", "Skipped")
+            buffer_output.append(
+                f"\n{session.output.timestamp()}[white]Skipped [purple bold]{profile.backup_count}[/purple bold] files/registry sets of [blue bold]{human_readable_size(profile.backup_size)}[/blue bold] for [green bold]{profile.profile_name}[/green bold].[/white]"
+            )
+            buffer_output[0] = buffer_output[0].replace("Checking up", "Skipped")
 
-        # Print out the report
-        for line in bufferOutput:
-            print(line)
+        for line in buffer_output:
+            session.output.report(line)
 
-    print(
+    session.output.report(
         "\n{}[white]{} [purple bold]{}[/purple bold] files of [blue bold]{}[/blue bold] for [green bold]{}[/green bold] out of [purple bold]{}[/purple bold] chosen profiles.[/white]\n\n\n\n\n".format(
-            util.getTimeStamp(),
-            backup.Profile.foundFileMessage,
-            backup.Profile.totalBackupCount,
-            util.humanReadableSize(backup.Profile.totalFileBackupSize),
-            profileNamesValid,
-            len(profileNamesChosen)
+            session.output.timestamp(),
+            session.found_message,
+            session.total_backup_count,
+            human_readable_size(session.total_file_backup_size),
+            profile_names_valid,
+            len(chosen_profile_names),
         )
     )
 
-    config.EXPORTLOG = False
-# }}}
+    session.output.export_log = False
 
-def endDryrunPrompt(profilesChosen: list[backup.Profile]): # {{{
-    try:
-        config.DRYRUN = not beaupy.confirm(
-            f"End the [purple bold]dry run mode[/purple bold] and confirm the whole backup process?",
-            yes_text="[blue]Yes[/blue]",
-            no_text="[blue]No[/blue]",
-            default_is_yes=True,
-        )
-    except (KeyboardInterrupt, beaupy.Abort) as e:
-        if isinstance(e, KeyboardInterrupt):
-            keyboardInterruptExit()
-        else:
-            abortExit()
 
-    if not config.DRYRUN:
-        backup.Profile.updateFoundFileMessage()
-        for profileName in backup.Profile.profileDict.keys():
-            backup.Profile.profileDict[profileName].backupCount = 0
-            backup.Profile.profileDict[profileName].backupSize = 0
-        backup.Profile.totalBackupCount = 0
-        backup.Profile.totalFileBackupSize = 0
-        parseBackupFiles(profilesChosen)
-# }}}
+def end_dry_run_prompt(session: BackupSession, book: RecipeBook, chosen: list[str]) -> None:
+    """Ask whether to end dry-run mode and rerun the backup for real if confirmed."""
+    session.config.dry_run = not _prompt(
+        session,
+        beaupy.confirm,
+        "End the [purple bold]dry run mode[/purple bold] and confirm the whole backup process?",
+        yes_text="[blue]Yes[/blue]",
+        no_text="[blue]No[/blue]",
+        default_is_yes=True,
+    )
 
-def program() -> None: # {{{
-    # Select copy mode
-    print("[white]Select copy mode[/white]")
+    if not session.config.dry_run:
+        _reset_profile_counts(book)
+        session.reset_results()
+        parse_backup_files(session, chosen, book)
 
-    copyMode = ["Sync", "Update"]
-    ans = 0
-    try:
-        ans = beaupy.select(copyMode, return_index=True) # type: ignore
-    except (KeyboardInterrupt, beaupy.Abort) as e:
-        if isinstance(e, KeyboardInterrupt):
-            keyboardInterruptExit()
-        else:
-            abortExit()
 
-    config.COPYSYNC = True if ans == 0 else False
+def run_interactive_backup(session: BackupSession, book: RecipeBook, chosen: list[str]) -> None:
+    """Run the backup and post-processing steps after the backup options are chosen."""
+    parse_backup_files(session, chosen, book)
 
-    # Select profile
-    print("[white]Select profile to back up:[/white]")
-    profileNamePoll = [k for k, v in backup.Profile.profileDict.items() if v.enabled]
-    try:
-        profileNamesChosen = beaupy.select_multiple(
-            profileNamePoll,
-            tick_character = '■',
-            ticked_indices = list(range(len(profileNamePoll))),
-            minimal_count  = 1,
-            pagination = True,
-            page_size=util.getConsoleLines(),
+    if session.config.dry_run:
+        if session.total_backup_count > 0:
+            end_dry_run_prompt(session, book, chosen)
+
+        delete_obsolete_dst_files(session)
+    else:
+        delete_obsolete_dst_files(session)
+        session.output.report(
+            "\n[purple bold]Everything is already up-to-date! You're good to go.[/purple bold]"
         )
 
-    except (KeyboardInterrupt, beaupy.Abort) as e:
-        if isinstance(e, KeyboardInterrupt):
-            keyboardInterruptExit()
-        else:
-            abortExit()
+
+def _choose_copy_mode(session: BackupSession) -> None:
+    """Prompt for sync/update copy mode and store it in session.config.copy_sync."""
+    session.output.report("[white]Select copy mode[/white]")
+
+    copy_mode = ["Sync", "Update"]
+    ans = _prompt(session, beaupy.select, copy_mode, return_index=True)
+    session.config.copy_sync = True if ans == 0 else False
 
 
-    # Select destination path
-    dstPathsRich, dstPathsRaw = findRemovableDrive()
-    dstPathsRich.append(f"[blue]Current Working Directory([yellow]{config.CWD}\\\\[/yellow])[/blue]") # len()-2 index
-    dstPathsRich.append("[blue]Custom Path[/blue]") # len()-1 index
-    alldrives  = findAllDrives()
-    ans = len(dstPathsRich) - 2 # Default value destination
-    print("[white]Choose the path to store the files:[/white]")
-    try:
-        ans = beaupy.select(dstPathsRich, return_index=True) # type: ignore
-    except (KeyboardInterrupt, beaupy.Abort) as e:
-        if isinstance(e, KeyboardInterrupt):
-            keyboardInterruptExit()
-        else:
-            abortExit()
+def _choose_profiles(session: BackupSession, book: RecipeBook) -> list[str]:
+    """Prompt for the profiles to back up and return their names."""
+    session.output.report("[white]Select profile to back up:[/white]")
+    profile_name_poll = book.enabled_names()
+    return _prompt(
+        session,
+        beaupy.select_multiple,
+        profile_name_poll,
+        tick_character="■",
+        ticked_indices=list(range(len(profile_name_poll))),
+        minimal_count=1,
+        pagination=True,
+        page_size=console_line_count(),
+    )
 
-    # Get destination path
-    if ans == len(dstPathsRich) - 2:
-        # Current working directory
-        config.DESTPATH = Path(config.CWD, "Profiles")
-    elif ans == len(dstPathsRich) - 1:
-        # Custom path
-            try:
-                while True:
-                    dst = Path(
-                        beaupy.prompt(
-                            "Input the parent folder path you want store your profiles in:",
-                            # initial_value=cwd
-                        )
-                    )
-                    if not dst.exists():
-                        anchorPath = Path(dst.anchor)
 
-                        if not anchorPath.exists() or \
-                                str(anchorPath)[-1:] != "\\" or \
-                                str(anchorPath).upper() not in alldrives:
-                            print("[red]Invalid path. Please try again.[/red]")
-                        else:
-                            ans = beaupy.confirm(
-                                    f"Folder [yellow]{str(dst)}[/yellow] doesn't exist, do you want to create one?",
-                                    default_is_yes=True,
-                                    yes_text="[blue]Yes[/blue]",
-                                    no_text="[blue]No[/blue]",
-                                )
-                            if ans:
-                                config.DESTPATH = Path(dst, "Profiles")
-                                break
-                            else:
-                                abortExit()
-                    else:
-                        config.DESTPATH = Path(dst, "Profiles")
-                        break
-            except (KeyboardInterrupt, beaupy.Abort) as e:
-                if isinstance(e, KeyboardInterrupt):
-                    keyboardInterruptExit()
+def _choose_destination(session: BackupSession) -> Path:
+    """Prompt for the destination root and return it with a trailing Profiles folder."""
+    dst_paths_rich, dst_paths_raw = find_removable_drives()
+    dst_paths_rich.append(
+        f"[blue]Current Working Directory([yellow]{session.config.cwd}\\\\[/yellow])[/blue]"
+    )
+    dst_paths_rich.append("[blue]Custom Path[/blue]")
+    all_drives = ntfs_drive_letters()
+    cwd_index = len(dst_paths_rich) - 2
+    custom_index = len(dst_paths_rich) - 1
+    session.output.report("[white]Choose the path to store the files:[/white]")
+    ans = _prompt(session, beaupy.select, dst_paths_rich, return_index=True)
+
+    if ans == cwd_index:
+        dest_path = Path(session.config.cwd, "Profiles")
+    elif ans == custom_index:
+        while True:
+            dst = Path(
+                _prompt(
+                    session,
+                    beaupy.prompt,
+                    "Input the parent folder path you want store your profiles in:",
+                )
+            )
+            if not dst.exists():
+                anchor_path = Path(dst.anchor)
+
+                if (
+                    not anchor_path.exists()
+                    or str(anchor_path)[-1:] != "\\"
+                    or str(anchor_path).upper() not in all_drives
+                ):
+                    session.output.report("[red]Invalid path. Please try again.[/red]")
                 else:
-                    abortExit()
+                    ans = _prompt(
+                        session,
+                        beaupy.confirm,
+                        f"Folder [yellow]{str(dst)}[/yellow] doesn't exist, do you want to create one?",
+                        default_is_yes=True,
+                        yes_text="[blue]Yes[/blue]",
+                        no_text="[blue]No[/blue]",
+                    )
+                    if ans:
+                        dest_path = Path(dst, "Profiles")
+                        break
+                    else:
+                        abort_exit(session)
+            else:
+                dest_path = Path(dst, "Profiles")
+                break
     else:
-        # Removable drives
-        config.DESTPATH = Path(str(dstPathsRaw[ans]), "Profiles") # type: ignore
+        dest_path = Path(str(dst_paths_raw[ans]), "Profiles")
+
+    session.config.dest_path = dest_path
+    return dest_path
 
 
-    # Ask if to run in dry mode
-    try:
-        config.DRYRUN = beaupy.confirm(
-            f"Backing up file in [yellow]{config.DESTPATH}[/yellow]. Do you want to run in [purple bold]dry run mode[/purple bold] first?",
-            yes_text="[blue]Yes. I just want to preview the result.[/blue]",
-            no_text="[blue]No. Back up my files right away.[/blue]",
-            default_is_yes=True,
-        )
-    except (KeyboardInterrupt, beaupy.Abort) as e:
-        if isinstance(e, KeyboardInterrupt):
-            keyboardInterruptExit()
-        else:
-            abortExit()
-    backup.Profile.updateFoundFileMessage()
+def _confirm_dry_run(session: BackupSession, destination: Path) -> None:
+    """Prompt whether to preview the backup in dry-run mode and store the answer."""
+    session.config.dry_run = _prompt(
+        session,
+        beaupy.confirm,
+        f"Backing up file in [yellow]{destination}[/yellow]. Do you want to run in [purple bold]dry run mode[/purple bold] first?",
+        yes_text="[blue]Yes. I just want to preview the result.[/blue]",
+        no_text="[blue]No. Back up my files right away.[/blue]",
+        default_is_yes=True,
+    )
 
 
-    parseBackupFiles(profileNamesChosen) # type: ignore
+def program(session: BackupSession, book: RecipeBook) -> None:
+    """Run the full interactive backup flow."""
+    beaupy.Config.raise_on_interrupt = True
+    beaupy.Config.raise_on_escape = True
 
-    if config.DRYRUN:
-        if backup.FileCategory.totalBackupCount > 0:
-            backup.FileCategory.totalBackupCount = 0 # Rest the total count
-            endDryrunPrompt(profileNamesChosen) # type: ignore
-
-        deleteObsoleteDstFiles()
-    else:
-        deleteObsoleteDstFiles()
-        print("\n[purple bold]Everything is already up-to-date! You're good to go.[/purple bold]")
-# }}}
+    _choose_copy_mode(session)
+    chosen = _choose_profiles(session, book)
+    destination = _choose_destination(session)
+    session.config.dest_path = destination
+    _confirm_dry_run(session, destination)
+    run_interactive_backup(session, book, chosen)

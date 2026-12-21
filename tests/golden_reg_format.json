@@ -1,0 +1,1047 @@
+{
+ "cases": [
+  {
+   "name": "sz_none",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"\"",
+   "stripped": "\"\""
+  },
+  {
+   "name": "sz_empty",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"\"",
+   "stripped": "\"\""
+  },
+  {
+   "name": "sz_plain",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"hello world\"",
+   "stripped": "\"hello world\""
+  },
+  {
+   "name": "sz_drive_anchor",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"C:\\\\Users\\\\Hashub\\\\AppData\\\\Roaming\"",
+   "stripped": ""
+  },
+  {
+   "name": "sz_env_var",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"%APPDATA%\\\\foo\"",
+   "stripped": ""
+  },
+  {
+   "name": "sz_env_var_partial",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"%APPDATA%foo\"",
+   "stripped": ""
+  },
+  {
+   "name": "sz_env_var_unknown_substr",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"%APP%\"",
+   "stripped": ""
+  },
+  {
+   "name": "sz_forward_slash",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"C:/Users/Hashub\"",
+   "stripped": "\"C:/Users/Hashub\""
+  },
+  {
+   "name": "sz_quotes_backslash",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"a\\\"b\\\\c\"",
+   "stripped": "\"a\\\"b\\\\c\""
+  },
+  {
+   "name": "sz_percent",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"100%\"",
+   "stripped": "\"100%\""
+  },
+  {
+   "name": "sz_unicode",
+   "valName": "\"Default\"",
+   "type": 1,
+   "formatted": "\"中文路径\"",
+   "stripped": "\"中文路径\""
+  },
+  {
+   "name": "dword_none",
+   "valName": "\"DwordVal\"",
+   "type": 4,
+   "formatted": "dword:00000000",
+   "stripped": "dword:00000000"
+  },
+  {
+   "name": "dword_0",
+   "valName": "\"DwordVal\"",
+   "type": 4,
+   "formatted": "dword:00000000",
+   "stripped": "dword:00000000"
+  },
+  {
+   "name": "dword_1",
+   "valName": "\"DwordVal\"",
+   "type": 4,
+   "formatted": "dword:00000001",
+   "stripped": "dword:00000001"
+  },
+  {
+   "name": "dword_255",
+   "valName": "\"DwordVal\"",
+   "type": 4,
+   "formatted": "dword:000000ff",
+   "stripped": "dword:000000ff"
+  },
+  {
+   "name": "dword_max",
+   "valName": "\"DwordVal\"",
+   "type": 4,
+   "formatted": "dword:ffffffff",
+   "stripped": "dword:ffffffff"
+  },
+  {
+   "name": "dword_mid",
+   "valName": "\"DwordVal\"",
+   "type": 4,
+   "formatted": "dword:12345678",
+   "stripped": "dword:12345678"
+  },
+  {
+   "name": "binary_len_0",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:",
+   "stripped": "hex:"
+  },
+  {
+   "name": "binary_len_1",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00",
+   "stripped": "hex:00"
+  },
+  {
+   "name": "binary_len_2",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01",
+   "stripped": "hex:00,01"
+  },
+  {
+   "name": "binary_len_3",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02",
+   "stripped": "hex:00,01,02"
+  },
+  {
+   "name": "binary_len_4",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03",
+   "stripped": "hex:00,01,02,03"
+  },
+  {
+   "name": "binary_len_5",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04",
+   "stripped": "hex:00,01,02,03,04"
+  },
+  {
+   "name": "binary_len_6",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05",
+   "stripped": "hex:00,01,02,03,04,05"
+  },
+  {
+   "name": "binary_len_7",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06",
+   "stripped": "hex:00,01,02,03,04,05,06"
+  },
+  {
+   "name": "binary_len_8",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07",
+   "stripped": "hex:00,01,02,03,04,05,06,07"
+  },
+  {
+   "name": "binary_len_9",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08"
+  },
+  {
+   "name": "binary_len_10",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09"
+  },
+  {
+   "name": "binary_len_11",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a"
+  },
+  {
+   "name": "binary_len_12",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b"
+  },
+  {
+   "name": "binary_len_13",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c"
+  },
+  {
+   "name": "binary_len_14",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d"
+  },
+  {
+   "name": "binary_len_15",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e"
+  },
+  {
+   "name": "binary_len_16",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f"
+  },
+  {
+   "name": "binary_len_17",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10"
+  },
+  {
+   "name": "binary_len_18",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11"
+  },
+  {
+   "name": "binary_len_19",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12"
+  },
+  {
+   "name": "binary_len_20",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13"
+  },
+  {
+   "name": "binary_len_21",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14"
+  },
+  {
+   "name": "binary_len_22",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15"
+  },
+  {
+   "name": "binary_len_23",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16"
+  },
+  {
+   "name": "binary_len_24",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17"
+  },
+  {
+   "name": "binary_len_25",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18"
+  },
+  {
+   "name": "binary_len_26",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19"
+  },
+  {
+   "name": "binary_len_27",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a"
+  },
+  {
+   "name": "binary_len_28",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b"
+  },
+  {
+   "name": "binary_len_29",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c"
+  },
+  {
+   "name": "binary_len_47",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e"
+  },
+  {
+   "name": "binary_len_48",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f"
+  },
+  {
+   "name": "binary_len_49",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30"
+  },
+  {
+   "name": "binary_len_50",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31"
+  },
+  {
+   "name": "binary_len_51",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32"
+  },
+  {
+   "name": "binary_len_52",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33"
+  },
+  {
+   "name": "binary_len_53",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34"
+  },
+  {
+   "name": "binary_len_54",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35"
+  },
+  {
+   "name": "binary_len_74",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49"
+  },
+  {
+   "name": "binary_len_75",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a"
+  },
+  {
+   "name": "binary_len_76",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b"
+  },
+  {
+   "name": "binary_len_77",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c"
+  },
+  {
+   "name": "binary_len_78",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d"
+  },
+  {
+   "name": "binary_len_79",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e"
+  },
+  {
+   "name": "binary_len_80",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f"
+  },
+  {
+   "name": "binary_len_100",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63"
+  },
+  {
+   "name": "binary_len_101",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64"
+  },
+  {
+   "name": "binary_len_102",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65"
+  },
+  {
+   "name": "binary_len_103",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65,66",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65,66"
+  },
+  {
+   "name": "binary_len_104",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65,66,67",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65,66,67"
+  },
+  {
+   "name": "binary_len_105",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65,66,67,68",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65,66,67,68"
+  },
+  {
+   "name": "binary_len_110",
+   "valName": "\"Bin\"",
+   "type": 3,
+   "formatted": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65,66,67,68,69,6a,6b,6c,6d",
+   "stripped": "hex:00,01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27,28,29,2a,2b,2c,2d,2e,\\\n  2f,30,31,32,33,34,35,36,37,38,39,3a,3b,3c,3d,3e,3f,40,41,42,43,44,45,46,47,\\\n  48,49,4a,4b,4c,4d,4e,4f,50,51,52,53,54,55,56,57,58,59,5a,5b,5c,5d,5e,5f,60,\\\n  61,62,63,64,65,66,67,68,69,6a,6b,6c,6d"
+  },
+  {
+   "name": "multi_none",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):00,00",
+   "stripped": "hex(7):00,00"
+  },
+  {
+   "name": "multi_empty_list",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):,00,00,00,00,00,00",
+   "stripped": "hex(7):,00,00,00,00,00,00"
+  },
+  {
+   "name": "multi_one_empty",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):,00,00,00,00",
+   "stripped": "hex(7):,00,00,00,00"
+  },
+  {
+   "name": "multi_one",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):61,00,00,00,00,00",
+   "stripped": "hex(7):61,00,00,00,00,00"
+  },
+  {
+   "name": "multi_two",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):61,00,00,00,62,00,00,00,00,00",
+   "stripped": "hex(7):61,00,00,00,62,00,00,00,00,00"
+  },
+  {
+   "name": "multi_three",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):61,00,00,00,62,00,00,00,63,00,00,00",
+   "stripped": "hex(7):61,00,00,00,62,00,00,00,63,00,00,00"
+  },
+  {
+   "name": "multi_four",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):61,00,00,00,62,00,00,00,63,00,00,00,64,00,00,00",
+   "stripped": "hex(7):61,00,00,00,62,00,00,00,63,00,00,00,64,00,00,00"
+  },
+  {
+   "name": "multi_five",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):61,00,00,00,62,00,00,00,63,00,00,00,64,00,00,00,65,00,00,00",
+   "stripped": "hex(7):61,00,00,00,62,00,00,00,63,00,00,00,64,00,00,00,65,00,00,00"
+  },
+  {
+   "name": "multi_long_strings",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):73,00,68,00,6f,00,72,00,74,00,00,00,61,00,20,00,6d,00,75,00,\\\n  63,00,68,00,20,00,6c,00,6f,00,6e,00,67,00,65,00,72,00,20,00,73,00,74,00,72,\\\n  00,69,00,6e,00,67,00,20,00,68,00,65,00,72,00,65,00,00,00,74,00,68,00,69,00,\\\n  72,00,64,00,00,00",
+   "stripped": "hex(7):73,00,68,00,6f,00,72,00,74,00,00,00,61,00,20,00,6d,00,75,00,\\\n  63,00,68,00,20,00,6c,00,6f,00,6e,00,67,00,65,00,72,00,20,00,73,00,74,00,72,\\\n  00,69,00,6e,00,67,00,20,00,68,00,65,00,72,00,65,00,00,00,74,00,68,00,69,00,\\\n  72,00,64,00,00,00"
+  },
+  {
+   "name": "multi_unicode",
+   "valName": "\"Multi\"",
+   "type": 7,
+   "formatted": "hex(7):2d,4e,87,65,00,00,65,00,6e,00,67,00,6c,00,69,00,73,00,68,00,\\\n  00,00,00,00",
+   "stripped": "hex(7):2d,4e,87,65,00,00,65,00,6e,00,67,00,6c,00,69,00,73,00,68,00,\\\n  00,00,00,00"
+  },
+  {
+   "name": "expand_none",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):",
+   "stripped": "hex(2):"
+  },
+  {
+   "name": "expand_empty",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):00,00",
+   "stripped": "hex(2):00,00"
+  },
+  {
+   "name": "expand_env",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,\\\n  66,00,6f,00,6f,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "expand_drive",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):43,00,3a,00,5c,00,66,00,6f,00,6f,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "expand_fwd_slash",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):43,00,3a,00,2f,00,66,00,6f,00,6f,00,00,00",
+   "stripped": "hex(2):43,00,3a,00,2f,00,66,00,6f,00,6f,00,00,00"
+  },
+  {
+   "name": "expand_unc",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):5c,00,5c,00,55,00,4e,00,43,00,5c,00,70,00,61,00,74,00,68,00,00,00",
+   "stripped": "hex(2):5c,00,5c,00,55,00,4e,00,43,00,5c,00,70,00,61,00,74,00,68,00,00,00"
+  },
+  {
+   "name": "expand_plain",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):68,00,65,00,6c,00,6c,00,6f,00,20,00,77,00,6f,00,72,00,6c,00,\\\n  64,00,00,00",
+   "stripped": "hex(2):68,00,65,00,6c,00,6c,00,6f,00,20,00,77,00,6f,00,72,00,6c,00,\\\n  64,00,00,00"
+  },
+  {
+   "name": "expand_percent",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):31,00,30,00,30,00,25,00,00,00",
+   "stripped": "hex(2):31,00,30,00,30,00,25,00,00,00"
+  },
+  {
+   "name": "expand_quotes",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):61,00,22,00,62,00,00,00",
+   "stripped": "hex(2):61,00,22,00,62,00,00,00"
+  },
+  {
+   "name": "expand_unicode",
+   "valName": "\"Expand\"",
+   "type": 2,
+   "formatted": "hex(2):2d,4e,87,65,00,00",
+   "stripped": "hex(2):2d,4e,87,65,00,00"
+  },
+  {
+   "name": "qword_none",
+   "valName": "\"QwordVal\"",
+   "type": 11,
+   "formatted": "hex(b):00,00,00,00,00,00,00,00",
+   "stripped": "hex(b):00,00,00,00,00,00,00,00"
+  },
+  {
+   "name": "qword_0",
+   "valName": "\"QwordVal\"",
+   "type": 11,
+   "formatted": "hex(b):00,00,00,00,00,00,00,00",
+   "stripped": "hex(b):00,00,00,00,00,00,00,00"
+  },
+  {
+   "name": "qword_1",
+   "valName": "\"QwordVal\"",
+   "type": 11,
+   "formatted": "hex(b):01,00,00,00,00,00,00,00",
+   "stripped": "hex(b):01,00,00,00,00,00,00,00"
+  },
+  {
+   "name": "qword_2_32",
+   "valName": "\"QwordVal\"",
+   "type": 11,
+   "formatted": "hex(b):00,00,00,00,01,00,00,00",
+   "stripped": "hex(b):00,00,00,00,01,00,00,00"
+  },
+  {
+   "name": "qword_2_63_minus_1",
+   "valName": "\"QwordVal\"",
+   "type": 11,
+   "formatted": "hex(b):ff,ff,ff,ff,ff,ff,ff,7f",
+   "stripped": "hex(b):ff,ff,ff,ff,ff,ff,ff,7f"
+  },
+  {
+   "name": "qword_max",
+   "valName": "\"QwordVal\"",
+   "type": 11,
+   "formatted": "hex(b):ff,ff,ff,ff,ff,ff,ff,ff",
+   "stripped": "hex(b):ff,ff,ff,ff,ff,ff,ff,ff"
+  },
+  {
+   "name": "unknown_none",
+   "valName": "\"Unknown\"",
+   "type": 999,
+   "formatted": "hex(0):",
+   "stripped": "hex(0):"
+  },
+  {
+   "name": "unknown_int",
+   "valName": "\"Unknown\"",
+   "type": 999,
+   "formatted": "\"42\"",
+   "stripped": "\"42\""
+  },
+  {
+   "name": "unknown_str",
+   "valName": "\"Unknown\"",
+   "type": 999,
+   "formatted": "\"x\"",
+   "stripped": "\"x\""
+  },
+  {
+   "name": "name_len_0_bin",
+   "valName": "\"\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,\\\n  18,19,1a,1b,1c,1d",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,\\\n  18,19,1a,1b,1c,1d"
+  },
+  {
+   "name": "name_len_0_expand",
+   "valName": "\"\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_1_bin",
+   "valName": "\"A\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,\\\n  18,19,1a,1b,1c,1d",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,\\\n  18,19,1a,1b,1c,1d"
+  },
+  {
+   "name": "name_len_1_expand",
+   "valName": "\"A\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_5_bin",
+   "valName": "\"AAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d"
+  },
+  {
+   "name": "name_len_5_expand",
+   "valName": "\"AAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,\\\n  78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_20_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,\\\n  11,12,13,14,15,16,17,18,19,1a,1b,1c,1d",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,\\\n  11,12,13,14,15,16,17,18,19,1a,1b,1c,1d"
+  },
+  {
+   "name": "name_len_20_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,41,00,50,00,50,00,44,00,41,00,54,00,41,\\\n  00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_40_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,\\\n  0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,1d",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,\\\n  0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,1d"
+  },
+  {
+   "name": "name_len_40_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,41,00,50,00,50,00,44,\\\n  00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_58_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,\\\n  05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,1d",
+   "stripped": "hex:01,02,03,04,\\\n  05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,1d"
+  },
+  {
+   "name": "name_len_58_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,41,\\\n  00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_59_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,\\\n  04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,\\\n  1d",
+   "stripped": "hex:01,02,03,\\\n  04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,\\\n  1d"
+  },
+  {
+   "name": "name_len_59_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,\\\n  41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_60_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,\\\n  04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,\\\n  1d",
+   "stripped": "hex:01,02,03,\\\n  04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,\\\n  1d"
+  },
+  {
+   "name": "name_len_60_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,\\\n  41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_61_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,\\\n  04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,\\\n  1d",
+   "stripped": "hex:01,02,03,\\\n  04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,1c,\\\n  1d"
+  },
+  {
+   "name": "name_len_61_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,00,\\\n  41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_62_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,\\\n  03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,\\\n  1c,1d",
+   "stripped": "hex:01,02,\\\n  03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,\\\n  1c,1d"
+  },
+  {
+   "name": "name_len_62_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_63_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,\\\n  03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,\\\n  1c,1d",
+   "stripped": "hex:01,02,\\\n  03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,\\\n  1c,1d"
+  },
+  {
+   "name": "name_len_63_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_64_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,02,\\\n  03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,\\\n  1c,1d",
+   "stripped": "hex:01,02,\\\n  03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,1b,\\\n  1c,1d"
+  },
+  {
+   "name": "name_len_64_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_65_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_65_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_66_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_66_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_67_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_67_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_68_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_68_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_69_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_69_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_70_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_70_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_71_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_71_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_72_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_72_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_73_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_73_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_74_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_74_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_len_75_bin",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 3,
+   "formatted": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d",
+   "stripped": "hex:01,\\\n  02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,17,18,19,1a,\\\n  1b,1c,1d"
+  },
+  {
+   "name": "name_len_75_expand",
+   "valName": "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"",
+   "type": 2,
+   "formatted": "hex(2):25,\\\n  00,41,00,50,00,50,00,44,00,41,00,54,00,41,00,25,00,5c,00,78,00,00,00",
+   "stripped": ""
+  },
+  {
+   "name": "name_escaped_6643",
+   "valName": "\"a\"b\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,\\\n  17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,\\\n  17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27"
+  },
+  {
+   "name": "name_escaped_47508",
+   "valName": "\"a\\b\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,\\\n  17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,\\\n  17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27"
+  },
+  {
+   "name": "name_escaped_26815",
+   "valName": "\"a\"b\\c\"\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,\\\n  16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27"
+  },
+  {
+   "name": "name_escaped_59604",
+   "valName": "\"name with space\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,\\\n  13,14,15,16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,\\\n  13,14,15,16,17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27"
+  },
+  {
+   "name": "name_escaped_16052",
+   "valName": "\"中文名\"",
+   "type": 3,
+   "formatted": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,\\\n  17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27",
+   "stripped": "hex:01,02,03,04,05,06,07,08,09,0a,0b,0c,0d,0e,0f,10,11,12,13,14,15,16,\\\n  17,18,19,1a,1b,1c,1d,1e,1f,20,21,22,23,24,25,26,27"
+  }
+ ]
+}

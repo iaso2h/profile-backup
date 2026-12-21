@@ -1,7 +1,6 @@
-import os
-from profileBackup.backup import Profile
 from pathlib import Path
-appDataPath = Path(os.getenv('APPDATA')).parent
+
+from profileBackup.backup import Profile
 
 Profile(
     profileName="Git",

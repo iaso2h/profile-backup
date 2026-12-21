@@ -1,12 +1,11 @@
 import os
-from profileBackup.backup import Profile
 from pathlib import Path
 
-import util
+from profileBackup.backup import Profile, regQueryData
 
 appDataPath = Path(os.getenv("APPDATA")).parent  # type: ignore
 
-commonFilesPathStr, enabledChk = util.regQueryData(r"HKEY_LOCAL_MACHINE/SOFTWARE/PTC/PTC Creo Common Files/[0-9.]+", "InstallDir")
+commonFilesPathStr, _ = regQueryData(r"HKEY_LOCAL_MACHINE/SOFTWARE/PTC/PTC Creo Common Files/[0-9.]+", "InstallDir")
 
 
 Profile(
